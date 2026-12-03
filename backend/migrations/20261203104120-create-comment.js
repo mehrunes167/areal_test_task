@@ -11,10 +11,16 @@ module.exports = {
       },
       text: {
         type: Sequelize.TEXT,
+        allowNull: false,
       },
       articleId: {
         type: Sequelize.INTEGER,
         allowNull: false, // нельзя создать коммент без привязки к статье
+        references: {
+          // для того чтобы нельзя было добавить коммент с несуществующим articleId
+          model: "Articles",
+          key: "id",
+        },
         onUpdate: "CASCADE", // при изменении id у статьи, он обновится у всех комментов
         onDelete: "CASCADE", // при удалении статьи, удалятся и  все комменты
       },
