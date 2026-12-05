@@ -10,7 +10,6 @@ module.exports = (sequelize, DataTypes) => {
     static associate(models) {
       Article.hasMany(models.Comment, {
         foreignKey: "articleId",
-        as: "comments", // псевдоним
         onDelete: "CASCADE", // при удалении статьи, удалятся и  все комменты
       });
     }
