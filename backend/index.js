@@ -2,8 +2,8 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const articles = require("./routes/articles");
-// const comments = require("./routes/comments");
-// const analytic = require("./routes/analytic");
+const comments = require("./routes/comments");
+const analytic = require("./routes/analytic");
 const { sequelize } = require("./models");
 const app = express();
 const port = 3000;
@@ -11,8 +11,8 @@ const port = 3000;
 app.use(cors());
 app.use(express.json());
 app.use("/", articles);
-// app.use("/comments", comments);
-// app.use("/analytic", analytic);
+app.use("/", comments);
+app.use("/", analytic);
 
 app.get("/", (req, res) => {
   res.send("Hello World!");
