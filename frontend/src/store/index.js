@@ -38,10 +38,10 @@ const store = createStore({
       const response = await axios.get(API_URL + 'articles/')
       commit('SET_ARTICLES', response.data)
     },
-    // async fetchComments ({ commit }, id) {
-    //   const response = await axios.get('http://localhost:3000/article/${id}`/comments/')
-    //   commit('SET_COMMENTS', response.data)
-    // },
+    async fetchArticle({ commit }, id) {
+      const response = await axios.get(API_URL + `article/${id}`)
+      commit('SET_CUR_ARTICLE', response.data)
+    },
     // async fetchComments ({ commit }, id) {
     //   const response = await axios.get(API_URL + 'article/${id}`/comments/')
     //   commit('SET_ARTICLES', response.data)
