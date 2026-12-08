@@ -13,15 +13,10 @@ router.get("/articles", async (req, res) => {
 
 router.get("/article/:id", async (req, res) => {
   try {
-    const articleExist = await Article.findByPk(req.params.id);
-    if (!articleExist) {
+    const article = await Article.findByPk(req.params.id);
+    if (!article) {
       return res.status(404).json({ error: "article does not exist" });
     }
-    const article = await Article.findAll({
-      where: {
-        id: req.params.id,
-      },
-    });
     res.send(article);
   } catch (err) {
     res.status(500).json({ error: "error get data from db" });
