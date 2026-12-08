@@ -1,4 +1,5 @@
 <script setup>
+import CommentItem from './CommentItem.vue'
 import { computed, onMounted } from 'vue'
 import { useStore } from 'vuex'
 import { useRoute } from 'vue-router'
@@ -12,9 +13,7 @@ onMounted(() => {
 
 <template>
   <v-container>
-    <v-list-item v-for="comment in comments" :key="comment.id">
-      <v-responsive class="border pa-4">{{ comment.text }}</v-responsive>
-    </v-list-item>
+    <CommentItem v-for="comment in comments" :key="comment.id" :comment="comment" />
   </v-container>
 </template>
 <style scoped>

@@ -1,18 +1,35 @@
 <script setup>
-import { computed, onMounted } from 'vue'
+import ArticleFormChange from './ArticleFormChange.vue'
+import CommentAdd from './CommentAdd.vue'
+import CommentsList from './CommentsList.vue'
+import { computed, onMounted, ref } from 'vue'
 import { useStore } from 'vuex'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 const store = useStore()
 const route = useRoute()
+const router = useRouter()
 const article = computed(() => store.getters.getCurArticle)
 onMounted(() => {
   store.dispatch('fetchArticle', route.params.id)
 })
+const isEdit = ref(false)
+// const delete = ref
 </script>
 
 <template>
   <v-container v-if="article">
-    <v-card :title="article.title" :text="article.text"></v-card>
+    <!-- здесь v-if нужен, тк блок не отрисуется без него, потому что запрос не успел вернуться  -->
+    <v-container v-if="!isEdit">
+      <v-card :title="article.title" :text="article.text"></v-card>
+      <v-btn @click="isEdit = true" color="primary">Редактировать</v-btn>
+      <v-btn color="primary">Удалить</v-btn>
+      <CommentsList />
+      <CommentAdd />
+    </v-container>
+    <v-container v-else>
+      <ArticleFormChange :article="article" @save="isEdit = false" />
+      <v-btn @click="isEdit = false" color="primary">Отмена</v-btn>
+    </v-container>
   </v-container>
 </template>
 
