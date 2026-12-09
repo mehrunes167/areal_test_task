@@ -1,14 +1,11 @@
-<script setup>
-import { ref } from 'vue'
-const count = ref(0)
-</script>
+<script setup></script>
 
 <template>
   <v-layout>
     <v-app-bar color="teal-darken-4">
       <v-btn to="/">Статьи</v-btn>
       <v-btn to="/article/create/">Создать статью</v-btn>
-      <v-btn to="/analytic">Поиск комментариев</v-btn>
+      <v-btn to="/analytics">Поиск комментариев</v-btn>
     </v-app-bar>
     <v-main>
       <v-container fluid>
