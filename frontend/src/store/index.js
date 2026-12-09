@@ -1,6 +1,5 @@
 import { createStore } from 'vuex'
 import axios from 'axios'
-import { da } from 'vuetify/locale'
 
 const API_URL = 'http://localhost:3000/'
 
