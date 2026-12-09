@@ -1,27 +1,24 @@
 <script setup>
 import { ref } from 'vue'
 import { useStore } from 'vuex'
+import { useRoute } from 'vue-router'
 const props = defineProps(['comment'])
-const emit = defineEmits(['save'])
 const isEdit = ref(false)
 const text = ref(props.comment ? props.comment.text : '')
 const store = useStore()
+const route = useRoute()
 const saveComment = async () => {
-  if (props.comment) {
-    // для создания или обновления статьи
-    await store.dispatch('updateComment', {
-      id: props.comment.id,
-      articleId: props.comment.articleId,
-      text: text.value,
-    })
-    isEdit.value = false
-    emit('save')
-  }
+  await store.dispatch('updateComment', {
+    id: route.params.id,
+    commentId: props.comment.id,
+    text: text.value,
+  })
+  isEdit.value = false
 }
-const deleteComment = async (comment) => {
+const deleteComment = async () => {
   await store.dispatch('deleteComment', {
-    id: comment.id,
-    articleId: comment.articleId,
+    id: route.params.id,
+    commentId: props.comment.id,
   })
 }
 </script>
@@ -30,7 +27,7 @@ const deleteComment = async (comment) => {
   <v-container v-if="!isEdit">
     <v-responsive class="border pa-4">{{ comment.text }}</v-responsive>
     <v-btn @click="isEdit = true" color="primary">Редактировать</v-btn>
-    <v-btn @click="deleteComment(comment)" color="primary">Удалить</v-btn>
+    <v-btn @click="deleteComment()" color="primary">Удалить</v-btn>
   </v-container>
   <v-container v-else>
     <v-text-field v-model="text" />
