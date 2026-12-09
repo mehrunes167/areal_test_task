@@ -13,7 +13,10 @@ onMounted(() => {
   store.dispatch('fetchArticle', route.params.id)
 })
 const isEdit = ref(false)
-// const delete = ref
+const deleteArticle = async () => {
+  await store.dispatch('deleteArticle', route.params.id)
+  router.push('/')
+}
 </script>
 
 <template>
@@ -22,7 +25,7 @@ const isEdit = ref(false)
     <v-container v-if="!isEdit">
       <v-card :title="article.title" :text="article.text"></v-card>
       <v-btn @click="isEdit = true" color="primary">Редактировать</v-btn>
-      <v-btn color="primary">Удалить</v-btn>
+      <v-btn @click="deleteArticle()" color="primary">Удалить</v-btn>
       <CommentsList />
       <CommentAdd />
     </v-container>
